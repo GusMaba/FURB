@@ -1,0 +1,171 @@
+### Resolução da prova de Java
+
+### Questão 1 – Verdadeiro ou falso
+
+a) ( V ) Um vetor armazena vários valores do mesmo tipo utilizando um único identificador e diferentes índices.
+
+b) ( F ) Em Java, os índices começam em 0. Portanto, um vetor de 10 posições possui índices de 0 a 9.
+
+c) ( V ) É possível percorrer todas as posições utilizando uma repetição de 0 até `vetor.length - 1`.
+
+d) ( V ) É possível alterar o valor de uma posição do vetor sem modificar as demais.
+
+e) ( V ) As alterações feitas nos elementos de um vetor dentro de um subprograma podem ser observadas no método principal.
+
+Gabarito: V – F – V – V – V.
+
+### Questão 2 – Análise do algoritmo
+
+a) O que faz o método `processarVetor`?
+
+Compara os elementos das duas metades do vetor. Dependendo da comparação, troca suas posições no vetor resultado, realizando operações de soma ou subtração de 1.
+
+b) Valores do vetor resultado
+
+Vetor original:
+
+| Índice  | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   |
+| ------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Valores | 12  | 5   | 18  | 9   | 14  | 4   | 20  | 7   | 25  | 11  |
+
+Resultado:
+
+| Índice  | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   |
+| ------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Valores | 5   | 19  | 8   | 24  | 12  | 11  | 6   | 17  | 10  | 13  |
+
+### Questão 3 – Implementação em Java
+
+O programa abaixo implementa os quatro subprogramas solicitados e apresenta os resultados exclusivamente no método principal (`main`).
+
+```java
+
+import java.util.Scanner;
+
+public class Main {
+
+    // a) Leitura das quantidades
+    public static int[] lerDistribuicao(Scanner sc) {
+        int[] valores = new int[8];
+
+        for (int i = 0; i < 8; i++) {
+            valores[i] = sc.nextInt();
+        }
+
+        return valores;
+    }
+
+    // b) Quatro veículos com menor distribuição
+    public static String menoresVeiculos(int[] valores) {
+        boolean[] usados = new boolean[8];
+        String resultado = "";
+
+        for (int i = 0; i < 4; i++) {
+            int menor = Integer.MAX_VALUE;
+            int posicao = -1;
+
+            for (int j = 0; j < 8; j++) {
+                if (!usados[j] && valores[j] < menor) {
+                    menor = valores[j];
+                    posicao = j;
+                }
+            }
+
+            usados[posicao] = true;
+
+            if (i > 0) {
+                resultado += " ";
+            }
+
+            resultado += posicao;
+        }
+
+        return resultado;
+    }
+
+    // c) Total de encomendas por rota
+    public static int[] totalRotas(int[] valores) {
+        int[] rotas = new int[4];
+
+        for (int i = 0; i < 4; i++) {
+            rotas[i] = valores[i * 2] + valores[i * 2 + 1];
+        }
+
+        return rotas;
+    }
+
+    // d) Rota com menor distribuição
+    public static int menorRota(int[] rotas) {
+        int menor = rotas[0];
+        int posicao = 0;
+
+        for (int i = 1; i < 4; i++) {
+            if (rotas[i] <= menor) {
+                menor = rotas[i];
+                posicao = i;
+            }
+        }
+
+        return posicao;
+    }
+
+    // Método principal
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Digite as quantidades dos 8 veículos:");
+
+        int[] valores = lerDistribuicao(sc);
+
+        System.out.println("Quatro veículos com menor distribuição: "
+                + menoresVeiculos(valores));
+
+        int[] rotas = totalRotas(valores);
+
+        System.out.println("Quantidade de encomendas por rota:");
+
+        for (int i = 0; i < 4; i++) {
+            System.out.println("Rota " + i + ": " + rotas[i]);
+        }
+
+        System.out.println("Rota com menor distribuição: "
+                + menorRota(rotas));
+
+        sc.close();
+    }
+}
+```
+
+### Exemplo de execução
+
+Entrada:
+
+```text
+15 28 12 35 20 18 27 11
+```
+
+Saída:
+
+```text
+Quatro veículos com menor distribuição: 7 2 0 5
+
+Quantidade de encomendas por rota:
+Rota 0: 43
+Rota 1: 47
+Rota 2: 38
+Rota 3: 38
+
+Rota com menor distribuição: 3
+```
+
+### Explicação dos resultados da Questão 3
+
+* a) Lê as quantidades dos oito veículos e armazena em um vetor.
+
+* b) Encontra os quatro veículos com menores quantidades de encomendas.
+
+* c) Soma as quantidades dos dois veículos de cada rota.
+
+* d) Encontra a rota com menor quantidade. O operador `<=` garante que, em caso de empate, seja retornada a última rota encontrada, conforme solicitado.
+
+Observação: O código segue a organização solicitada na prova, utilizando métodos separados para cada operação e deixando a apresentação dos resultados no `main`.
